@@ -25,29 +25,27 @@ const guestError = document.getElementById("guest-error");
 // Select success message element
 const successMessage = document.getElementById("booking-success");
 
-/* MENU OPEN CLOSE */
 
-// MENU OPEN CLOSE
+/* MENU OPEN CLOSE */
 
 if (menuBtn && navBar) {
 
+    // OPEN AND CLOSE MENU
     menuBtn.addEventListener("click", function() {
 
         navBar.classList.toggle("active");
 
-        if (navBar.classList.contains("active")) {
+        const isOpen = navBar.classList.contains("active");
 
-            menuBtn.setAttribute("aria-expanded", "true");
-            menuBtn.setAttribute("aria-label", "Close navigation menu");
-
-        } else {
-
-            menuBtn.setAttribute("aria-expanded", "false");
-            menuBtn.setAttribute("aria-label", "Open navigation menu");
-        }
+        menuBtn.setAttribute("aria-expanded", isOpen);
+        menuBtn.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
     });
 
 
+    // CLOSE MENU WHEN NAVIGATION LINK IS CLICKED
     navMenu.forEach(function(link) {
 
         link.addEventListener("click", function() {
@@ -60,17 +58,23 @@ if (menuBtn && navBar) {
     });
 
 
+    // CLOSE MENU WITH ESCAPE KEY
     document.addEventListener("keydown", function(event) {
 
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && navBar.classList.contains("active")) {
 
             navBar.classList.remove("active");
 
             menuBtn.setAttribute("aria-expanded", "false");
             menuBtn.setAttribute("aria-label", "Open navigation menu");
+
+            menuBtn.focus();
         }
     });
+
 }
+
+
 
 /* FILTER BUTTONS */
 
