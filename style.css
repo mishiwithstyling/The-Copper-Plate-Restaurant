@@ -318,7 +318,7 @@ body{
 
 .submit-btn:hover {
     background-color: var(--neutral);
-    color: var(--primary);
+    color: var(--accent);
     border-color: var(--accent);
     transform: translateY(-2px);
 }
@@ -413,7 +413,7 @@ body{
     margin-top: var(--space-4);
     border-radius: var(--border-radius);
     background-color: var(--accent);
-    color: var(--primary);
+    color: var(--netural);
     font-size: var(--space-5);
     border: 1px solid var(--neutral);
     cursor: pointer;
